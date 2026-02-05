@@ -705,8 +705,8 @@ data_SST_ab_ODP722_Herbertetal10_2Ma_BP_interp = array(c(data_interp[1]$x,data_i
 data_interp = approx(data_SST_ODP722_Herbertetal10_2Ma_BP[,9],data_SST_ODP722_Herbertetal10_2Ma_BP[,17], xout=rev(times)) # Interpolate proxy data to 1 kyr resolution for calculating correlation coefficient
 data_SST_anom_ODP722_Herbertetal10_2Ma_BP_interp = array(c(data_interp[1]$x,data_interp[2]$y),c(length(rev(times)),2))
 
-# plot(data_SST_ODP722_Herbertetal10_2Ma_BP[,9],data_SST_ODP722_Herbertetal10_2Ma_BP[,13], type="l")
-# plot(data_SST_ODP722_Herbertetal10_2Ma_BP_interp[,1],data_SST_ODP722_Herbertetal10_2Ma_BP_interp[,2], type="l")
+#plot(data_SST_ODP722_Herbertetal10_2Ma_BP[,9],data_SST_ODP722_Herbertetal10_2Ma_BP[,13], type="l")
+#plot(data_SST_ab_ODP722_Herbertetal10_2Ma_BP_interp[,1],data_SST_ab_ODP722_Herbertetal10_2Ma_BP_interp[,2], type="l")
 
 ###
 
@@ -772,7 +772,7 @@ data_SST_ODP1090_MartinezGarciaetal10_800kyr_BP_interp = array(c(data_interp[1]$
 
 # Read in Deuterium temperature data at Dome C for 800-0 kyr BP [Jouzel et al 2007]
 # This is already in anomaly space, so if absolute values are wanted they need to be calculated by adding first valid year (i.e. year 1) back onto anomalies
-# Update 2023: this (and sane in previous versions) is actually wrong, because absolutes = anomaly + PI, not anomaly + anomaly.  Don't know what PI is in paper, but using 
+# Update 2023: this (and same in previous versions) is actually wrong, because absolutes = anomaly + PI, not anomaly + anomaly.  Don't know what PI is in paper, but using 
 # modern value of -50.3
 
 source("C:/Users/cw18831/OneDrive - University of Bristol/Documents/Research/SKB/SKB_Alan_Code_DJL/PosivaSKB/PosivaSKB/Emulator/2015_Bristol_5D_v001/Data/2018-08-01 Final report/Import_D_Jouzeletal07_800kyr_BP_cjrw.R") # Dome C + EPICA
