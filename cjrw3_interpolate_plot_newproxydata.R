@@ -1,5 +1,5 @@
 ## Program to read in new proxy data (from Rachel) and interpolate to 1000 kyr resolution, read in emulated temperature, find relevant locations, and plot (anomalies only)
-## Working (as of /8/23)
+## Working (as of 11/8/23)
 
 .libPaths(c("C:/Users/cw18831/OneDrive - University of Bristol/Documents/R/win-library/4.1", .libPaths()))
 
@@ -137,6 +137,17 @@ for (loc in c(1:nloc)){
   
 }
 
+# Calculate AMS.  The below is not quite right, because this is not identifying missing data correctly i.e. it is using valid proxy data but all emulated data, rather
+# than taking emulated data only when there is valid proxy data.  Instead, use IDL to do this, at /home/bridge/cw18831/projects.d/skb.d/work.d/pleist_paper.d/new_proxy.d/ams1.pro
+#AMS = array(0,c(23)) # Create an array to hold AMS scores for all locations
+#for (loc in c(1:nloc)){ # Don't forget to reverse the emulated anomalies, as they currently begin at -2579 kyr!
+#  AMS[loc] = (2/pi)*asin(1-mean((proxy_anom_temp[,loc]-rev(emul_anom_temp_loc[,loc]))^2, na.rm = TRUE)/(var(rev(emul_anom_temp_loc[,loc]))+var(proxy_anom_temp[,loc], na.rm = TRUE)+(mean(rev(emul_anom_temp_loc[,loc]))-mean(proxy_anom_temp[,loc], na.rm = TRUE))^2))*1000 # For each location, calculate AMS
+#}
+#
+#print("AMSs")
+#print(AMS)
+
+
 ####### Calculate error bars at every location (where lower = anomalies - square root of variances, upper = anomalies + square root of variances) ##########
 
 lower_1sd_loc = array(0,c(nt,nloc)) # Create array to hold lower error bars for all timeslices for the last 2.58 Myr (rows) by nloc locations (columns)
@@ -156,13 +167,13 @@ print("Creating plots")
 # Setup constants for all figures
 
 xlimits = c(0, 2580)
-ylimits = c(-12, 20)
+ylimits = c(-12, 8)
 
 xticks = seq(0, 2580, by = 250)
-yticks=seq(-12, 20, by=2)
+yticks=seq(-12, 8, by=1)
 
 xlabels = c("0", "", "500", "", "1000", "", "1500", "", "2000", "", "2500")
-ylabels = c("-12", "", "-8", "", "-4", "", "0", "", "4", "", "8", "", "12", "", "16", "", "20")
+ylabels = c("-12", "", "-10", "", "-8", "", "-6", "", "-4", "", "-2", "", "0", "", "2", "", "4", "", "6", "", "8")
 
 fs = 1 # Size of font
 fs2 = 0.5 # Size of font
@@ -186,7 +197,7 @@ col_shade_lightblue = c(col2rgb("royalblue1")/255, opacity_shading)
 
 # Plot, for every location individually, with first 800 kya shown in a different colour
 
-for (loc in 1:nloc){         # Begin filename loop
+for (loc in 1:23){         # Begin filename loop
   
 png(file=paste("C:/Users/cw18831/OneDrive - University of Bristol/Documents/Research/SKB/SKB_Alan_Code_DJL/PosivaSKB/PosivaSKB/Palaeo output 2Ma/Plots/SST_anom_",all_filenames[loc],".png", sep=""),width=3000,height=850,res=300)
 par(fig=c(lb,rb,(bb),(bb+ht)), mar=c(2,4.5,0.5,3), pty="m", mgp=c(2,0.5,0), las=1, lwd=lns)
